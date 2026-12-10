@@ -17,6 +17,11 @@ import { fileURLToPath } from 'node:url'
 const DSBOT_URL = 'https://github.com/Fei-Craft/DS-Bot.git'
 // The release this edition is built and verified against.
 const PINNED = '26ea17e6f12b216b5e9c3ddc1e78042bd3cc3a70'
+// The name Finder, Dock and Launchpad show for this edition, so it never looks like a second
+// copy of the stock app. Only CFBundleDisplayName changes: CFBundleName stays `DS Bot`, because
+// the shell storage directory (`~/Library/Application Support/DS Bot`) is derived from it, and
+// renaming it would present an upgrade as a fresh install.
+const DISPLAY_NAME = 'DS Bot 葬爱粉'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(here, '..')
@@ -94,6 +99,20 @@ step('ui build', () => {
 if (options.package === false) {
   finish('UI built; packaging skipped (--no-package)')
 } else {
+  step('brand', () => {
+    // Electron-builder writes CFBundleName/CFBundleDisplayName from productName, so the extra
+    // display name goes into the same Info.plist it will sign: the app keeps a valid signature
+    // and the packaged zip carries the name too.
+    if (hostPlatform() !== 'darwin') return 'skipped: only macOS reads CFBundleDisplayName'
+    const yml = join(app, 'electron-builder.yml')
+    const text = readFileSync(yml, 'utf8')
+    if (text.includes('CFBundleDisplayName')) return 'already branded'
+    const anchor = '  extendInfo:\n'
+    if (!text.includes(anchor)) throw new Error('electron-builder.yml has no mac.extendInfo block to brand')
+    writeFileSync(yml, text.replace(anchor, `${anchor}    CFBundleDisplayName: '${DISPLAY_NAME}'\n`))
+    receipt.displayName = DISPLAY_NAME
+    return `CFBundleDisplayName '${DISPLAY_NAME}'`
+  })
   step('package', () => {
     const env = { ...process.env, HOME: join(work, 'build-home'), TMPDIR: work }
     const cache = resolve(options['runtime-cache'] ?? join(repo, 'local/runtime-cache'))

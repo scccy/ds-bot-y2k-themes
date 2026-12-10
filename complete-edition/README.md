@@ -33,6 +33,9 @@ node complete-edition/build.mjs
 3. 把 `theme.json` 编译成 `ds-bot/src/client/theme-bundled.js`（[embed-theme.mjs](embed-theme.mjs)）：校验 8 个颜色键、CSS 不超过引擎的 64 KiB 上限，图片只能是主题里内联的 `data:`。
 4. 装依赖、把打过补丁的 `ds-bot/src` 同步进 `node_modules/ds-bot`，再 `vite build` 出 `ui/dist`。
 5. `electron-builder` 打包（ad-hoc 签名），并装配 Office 运行时报文。
+6. 显示名写成 `DS Bot 葬爱粉`（`mac.extendInfo.CFBundleDisplayName`，随 Info.plist 一起签名），但 `CFBundleName` 保持 `DS Bot`——它决定宿主存储目录 `~/Library/Application Support/DS Bot`，改了会让升级看起来像全新安装。装的时候把 `dist-pack/mac-arm64/DS Bot.app` 整个复制到 `~/Applications/` 并改成 `DS Bot 葬爱粉.app`，Dock、访达和启动台就都只显示葬爱粉这个名字。
+
+补丁是**每次构建从头重打**的（第 2 步），所以上游出新版、或者你重新构建时，私聊/群聊分组都不会丢；`git apply --check` 先校验，打不上会直接报错而不是悄悄少功能。
 
 ## 自己换皮肤
 
