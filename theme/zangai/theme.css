@@ -386,9 +386,11 @@ html body .bt-leftcol .bt-row[data-room-id] {
   --zz-unread-edge: var(--zz-gold-line);
 }
 
+/* The pulse keeps going for as long as the conversation is still unread; opening it
+   (or the app's own reduced-effects / reduced-motion setting) stops it. */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-bt-effects=off], [data-bt-effects=reduced]) body:not([data-bt-motion=quiet], [data-bt-effects=off], [data-bt-effects=reduced]) {
-    --zz-unread-animation: zz-avatar-unread 1.2s ease-in-out 4;
+    --zz-unread-animation: zz-avatar-unread 1.2s ease-in-out infinite;
   }
 }
 
