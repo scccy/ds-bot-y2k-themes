@@ -51,7 +51,7 @@ git apply --check /path/to/ds-bot-v0.4.9-sidebar-types.patch
 git apply /path/to/ds-bot-v0.4.9-sidebar-types.patch
 ```
 
-按 DS Bot 的[源码运行说明](../DS-Bot/app/README.md#run)构建；预览时把 `DS_BOT_HOME`、`DS_BOT_WORKSPACE`、`DS_BOT_SHELL_DATA` 指向新建的隔离目录。补丁只改侧栏显示与快捷键目标，见 [sidebar-types/README.md](sidebar-types/README.md)。
+按 DS Bot 的[源码运行说明](https://github.com/Fei-Craft/DS-Bot/blob/main/app/README.md)构建；预览时把 `DS_BOT_HOME`、`DS_BOT_WORKSPACE`、`DS_BOT_SHELL_DATA` 指向新建的隔离目录。补丁只改侧栏显示与快捷键目标，见 [sidebar-types/README.md](sidebar-types/README.md)。
 
 ## 素材与许可
 

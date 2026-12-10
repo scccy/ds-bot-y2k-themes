@@ -21,7 +21,7 @@
 
 [`ds-bot-v0.4.9-sidebar-types.patch`](ds-bot-v0.4.9-sidebar-types.patch) 是对 DS Bot 源码的预览补丁，不是窗口插件，也不是官方更新。它以 `v0.4.9`（`26ea17e6f12b216b5e9c3ddc1e78042bd3cc3a70`）为基线，只改该客户端的侧栏显示与快捷键目标。
 
-在 **单独的干净 DS Bot 0.4.9 源码 checkout** 中使用 `git apply --check /path/to/ds-bot-v0.4.9-sidebar-types.patch` 检查，再用 `git apply /path/to/ds-bot-v0.4.9-sidebar-types.patch` 应用。按 DS Bot 的 [源码运行说明](../DS-Bot/app/README.md#run) 安装依赖和构建。预览时同时设置 `DS_BOT_HOME`、`DS_BOT_WORKSPACE`、`DS_BOT_SHELL_DATA` 指向本次新建的隔离目录，不使用现有客户端目录或 `~/.dsh`。葬爱粉仍按其窗口主题说明安装到这个预览客户端。不要替换已安装应用里的文件。
+在 **单独的干净 DS Bot 0.4.9 源码 checkout** 中使用 `git apply --check /path/to/ds-bot-v0.4.9-sidebar-types.patch` 检查，再用 `git apply /path/to/ds-bot-v0.4.9-sidebar-types.patch` 应用。按 DS Bot 的 [源码运行说明](https://github.com/Fei-Craft/DS-Bot/blob/main/app/README.md) 安装依赖和构建。预览时同时设置 `DS_BOT_HOME`、`DS_BOT_WORKSPACE`、`DS_BOT_SHELL_DATA` 指向本次新建的隔离目录，不使用现有客户端目录或 `~/.dsh`。葬爱粉仍按其窗口主题说明安装到这个预览客户端。不要替换已安装应用里的文件。
 
 分组视图已在隔离的原生 0.4.9 引擎上实测：深色下收起群聊时当前群仍打开、浅色下两栏展开、560 px 窄屏抽屉正常、重启后模式与折叠状态保留。测试脚本与截图不随仓库发布（其中包含本机素材），复现办法见[完整版说明](../complete-edition/README.md)。
 
